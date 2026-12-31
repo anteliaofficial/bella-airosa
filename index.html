@@ -37,6 +37,14 @@ img.f{width:100%;height:auto;border-radius:8px;display:block}
 .fotos img:only-child{max-width:680px;margin:auto}
 li span{flex:1}li b{white-space:nowrap;font-variant-numeric:tabular-nums}li button{min-width:96px}
 .aviso{font-size:.9rem}</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anteliaofficial.github.io/bella-airosa/">
+<meta property="og:title" content="Bella Airosa Artesanías">
+<meta property="og:description" content="Hecho a mano en Pachuca. Ve el catálogo y arma tu pedido.">
+<meta property="og:image" content="https://anteliaofficial.github.io/bella-airosa/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="w"><header><a class="marca" href="#inicio"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round"><path stroke="var(--ink)" d="M20 82H128C150 82 162 68 162 52C162 36 150 24 134 24C120 24 110 34 110 47C110 58 118 66 129 66"/><path stroke="var(--rosa)" d="M38 112H152C167 112 178 122 178 136C178 149 168 158 156 158C146 158 138 151 138 141"/><path stroke="var(--ink)" d="M58 142H100"/></g></svg>Bella Airosa Artesanías</a><nav><a href="#estampa">Estampa</a><a href="#costura">Costura</a><a href="#joyas">Joyas</a><a href="#dulce">Dulce</a><a href="#botica">Botica</a><a href="#visitanos">Visítanos</a><a href="#pedido">Mi pedido (<b id="n">0</b>)</a></nav></header>
@@ -49,7 +57,7 @@ li span{flex:1}li b{white-space:nowrap;font-variant-numeric:tabular-nums}li butt
 <footer>Grupo Bella Airosa Artesanías · Manos de casa, aire de Pachuca</footer></div>
 <script>
 const sel=new Map(),m=document.getElementById('msg'),c=document.getElementById('copy');
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;sel.has(p)?sel.delete(p):sel.set(p,+b.dataset.c);const on=sel.has(p);b.setAttribute('aria-pressed',on);b.textContent=on?'Quitar':'Agregar';document.getElementById('n').textContent=sel.size;const t=[...sel.values()].reduce((a,v)=>a+v,0);m.value=sel.size?'Hola, Bella Airosa. Me interesa:\n'+[...sel].map(([k,v])=>'- '+k+': $'+v).join('\n')+'\nTotal aproximado (1 pieza de cada uno): $'+t+' MXN':'Todavía no has agregado productos.';c.textContent='Copiar mensaje';document.getElementById('wa').href='https://wa.me/527712292586'+(sel.size?'?text='+encodeURIComponent(m.value):'')});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;sel.has(p)?sel.delete(p):sel.set(p,+b.dataset.c);const on=sel.has(p);b.setAttribute('aria-pressed',on);b.textContent=on?'Quitar':'Agregar';document.getElementById('n').textContent=sel.size;const t=[...sel.values()].reduce((a,v)=>a+v,0);m.value=sel.size?'Hola, Bella Airosa. Me interesa:\n'+[...sel].map(([k,v])=>'- '+k+': $'+v).join('\n')+'\nTotal aproximado (1 pieza de cada uno): $'+t+' MXN\nCatálogo: https://anteliaofficial.github.io/bella-airosa/':'Todavía no has agregado productos.';c.textContent='Copiar mensaje';document.getElementById('wa').href='https://wa.me/527712292586'+(sel.size?'?text='+encodeURIComponent(m.value):'')});
 c.onclick=()=>{const fail=()=>{m.select();c.textContent='Selecciónalo y cópialo'};navigator.clipboard?navigator.clipboard.writeText(m.value).then(()=>c.textContent='Copiado',fail):fail()};
 </script>
 </body>
